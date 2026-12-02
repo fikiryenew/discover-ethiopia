@@ -1,0 +1,74 @@
+// Prisma schema for Discover Ethiopia (Section 12.3)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id    Int    @id @default(autoincrement()) @db.SmallInt
+  name  String @unique @db.VarChar(30) // admin, editor, user
+  users User[]
+}
+
+model User {
+  id            BigInt    @id @default(autoincrement())
+  roleId        Int       @map("role_id") @db.SmallInt
+  fullName      String    @map("full_name") @db.VarChar(120)
+  email         String    @unique @db.VarChar(255)
+  passwordHash  String    @map("password_hash") @db.VarChar(255)
+  country       String?   @db.VarChar(80)
+  emailVerified Boolean   @default(false) @map("email_verified")
+  status        String    @default("active") @db.VarChar(20) // active, suspended
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  role          Role      @relation(fields: [roleId], references: [id])
+
+  @@map("users")
+}
+
+model Region {
+  id           BigInt        @id @default(autoincrement())
+  name         String        @unique @db.VarChar(100)
+  slug         String        @unique @db.VarChar(120)
+  description  String?       @db.Text
+  status       String        @default("published") @db.VarChar(20)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  destinations Destination[]
+
+  @@map("regions")
+}
+
+model Destination {
+  id            BigInt    @id @default(autoincrement())
+  regionId      BigInt    @map("region_id")
+  name          String    @db.VarChar(150)
+  slug          String    @unique @db.VarChar(180)
+  summary       String?   @db.VarChar(300)
+  description   String    @db.Text
+  howToGetThere String?   @map("how_to_get_there") @db.Text
+  bestSeason    String?   @map("best_season") @db.VarChar(120)
+  entranceInfo  String?   @map("entrance_info") @db.VarChar(255)
+  altitudeM     Int?      @map("altitude_m")
+  isUnesco      Boolean   @default(false) @map("is_unesco")
+  latitude      Decimal   @db.Decimal(9, 6)
+  longitude     Decimal   @db.Decimal(9, 6)
+  ratingAvg     Decimal?  @default(0) @map("rating_avg") @db.Decimal(2, 1)
+  ratingCount   Int       @default(0) @map("rating_count")
+  isFeatured    Boolean   @default(false) @map("is_featured")
+  status        String    @default("draft") @db.VarChar(20) // draft, published, archived
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  region        Region    @relation(fields: [regionId], references: [id])
+
+  @@map("destinations")
+}
