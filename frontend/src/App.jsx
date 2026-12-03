@@ -4,6 +4,7 @@ import { fetchHealthStatus } from './services/api';
 import HomePage from './pages/HomePage';
 import DestinationsPage from './pages/DestinationsPage';
 import CulturePage from './pages/CulturePage';
+import HotelsPage from './pages/HotelsPage';
 import './index.css';
 
 function SectionPlaceholder({ title, description }) {
@@ -157,7 +158,8 @@ function App() {
               />
             }
           />
-          <Route path="/culture" element={<CulturePage />} />
+         <Route path="/culture" element={<CulturePage />} />
+<Route path="/hotels" element={<HotelsPage />} />
         </Routes>
       </main>
     </div>
