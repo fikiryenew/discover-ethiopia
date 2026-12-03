@@ -1,0 +1,178 @@
+/* DestinationDetailPage.css — Discover Ethiopia */
+
+.dest-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.dest-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #065f46;
+  text-decoration: none;
+}
+
+.dest-back-link:hover {
+  text-decoration: underline;
+}
+
+.dest-hero-card {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #e7e5e4;
+  background-color: #ffffff;
+}
+
+.dest-hero-image {
+  width: 100%;
+  max-height: 24rem;
+  object-fit: cover;
+  display: block;
+}
+
+.dest-hero-body {
+  padding: 1.75rem 1.5rem;
+}
+
+.dest-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dest-region-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dest-category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.4rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.dest-detail-title {
+  margin-top: 0.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.dest-detail-summary {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #44403c;
+}
+
+.dest-info-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .dest-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dest-info-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 1.35rem;
+}
+
+.dest-info-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.dest-highlights-list {
+  margin-top: 0.75rem;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: #44403c;
+}
+
+.dest-tip-text {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+.dest-actions-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dest-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #064e3b;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dest-primary-btn:hover {
+  background-color: #065f46;
+}
+
+.dest-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d6d3d1;
+  background-color: #ffffff;
+  color: #1c1917;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dest-secondary-btn:hover {
+  border-color: #065f46;
+  color: #064e3b;
+}
+
+.dest-detail-state {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}

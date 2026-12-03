@@ -3,18 +3,15 @@ import { NavLink, Route, Routes } from 'react-router-dom';
 import { fetchHealthStatus } from './services/api';
 import HomePage from './pages/HomePage';
 import DestinationsPage from './pages/DestinationsPage';
+import DestinationDetailPage from './pages/DestinationDetailPage';
 import CulturePage from './pages/CulturePage';
+import ArticleDetailPage from './pages/ArticleDetailPage';
 import HotelsPage from './pages/HotelsPage';
+import HotelDetailPage from './pages/HotelDetailPage';
+import EventsPage from './pages/EventsPage';
+import SearchPage from './pages/SearchPage';
+import MapPage from './pages/MapPage';
 import './index.css';
-
-function SectionPlaceholder({ title, description }) {
-  return (
-    <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-xs">
-      <h2 className="font-serif text-2xl font-bold text-stone-900">{title}</h2>
-      <p className="mt-2 text-stone-600">{description}</p>
-    </section>
-  );
-}
 
 function App() {
   const [apiStatus, setApiStatus] = useState('Checking API...');
@@ -85,81 +82,15 @@ function App() {
       <main className="mx-auto max-w-6xl px-4 py-10">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route
-            path="/culture"
-            element={
-              <SectionPlaceholder
-                title="Culture & Heritage"
-                description="Articles on Ethiopian history, traditions, coffee ceremony, food, music, and languages."
-              />
-            }
-          />
-          <Route
-            path="/articles/:slug"
-            element={
-              <SectionPlaceholder
-                title="Culture Article"
-                description="Full article view coming next."
-              />
-            }
-          />
+          <Route path="/culture" element={<CulturePage />} />
+          <Route path="/articles/:slug" element={<ArticleDetailPage />} />
           <Route path="/destinations" element={<DestinationsPage />} />
-          <Route
-            path="/destinations/:slug"
-            element={
-              <SectionPlaceholder
-                title="Destination Details"
-                description="Gallery, visitor tips, map pin, and nearby hotels/restaurants."
-              />
-            }
-          />
-          <Route
-            path="/hotels"
-            element={
-              <SectionPlaceholder
-                title="Hotels"
-                description="Browse stays by destination, filter by rating or facilities, and open external booking links."
-              />
-            }
-          />
-          <Route
-            path="/hotels/:slug"
-            element={
-              <SectionPlaceholder
-                title="Hotel Details"
-                description="Facilities, reviews, map, and external booking options."
-              />
-            }
-          />
-          <Route
-            path="/events"
-            element={
-              <SectionPlaceholder
-                title="Events & Festivals"
-                description="Upcoming Ethiopian cultural and religious festivals with dates and locations."
-              />
-            }
-          />
-          <Route
-            path="/map"
-            element={
-              <SectionPlaceholder
-                title="Interactive Map"
-                description="View pins for destinations, hotels, and restaurants."
-              />
-            }
-          />
-          <Route
-            path="/search"
-            element={
-              <SectionPlaceholder
-                title="Search"
-                description="Search across destinations, hotels, restaurants, guides, events, and culture articles."
-              />
-            }
-          />
-         <Route path="/culture" element={<CulturePage />} />
-<Route path="/hotels" element={<HotelsPage />} />
+          <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+          <Route path="/hotels" element={<HotelsPage />} />
+          <Route path="/hotels/:slug" element={<HotelDetailPage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/map" element={<MapPage />} />
+          <Route path="/search" element={<SearchPage />} />
         </Routes>
       </main>
     </div>

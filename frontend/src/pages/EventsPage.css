@@ -1,0 +1,273 @@
+/* EventsPage.css — Discover Ethiopia */
+
+.events-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.events-header-box {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+}
+
+.events-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #065f46;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.events-heading {
+  margin-top: 0.75rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.events-lead {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+/* Filter Controls */
+.events-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 1rem 1.25rem;
+}
+
+.events-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.events-pill {
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid #d6d3d1;
+  background-color: #ffffff;
+  color: #44403c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.events-pill:hover {
+  border-color: #065f46;
+  color: #064e3b;
+}
+
+.events-pill--active {
+  background-color: #064e3b;
+  border-color: #064e3b;
+  color: #ffffff;
+}
+
+.events-month-select {
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.55rem;
+  border: 1px solid #d6d3d1;
+  background-color: #fafaf9;
+  color: #1c1917;
+  font-size: 0.85rem;
+}
+
+/* Events List / Cards */
+.events-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  border: 1px solid #e7e5e4;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.event-card-img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background-color: #e7e5e4;
+}
+
+.event-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-card-img img {
+  transform: scale(1.03);
+}
+
+.event-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem;
+}
+
+.event-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.event-category-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.4rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.event-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #991b1b;
+}
+
+.event-title {
+  margin-top: 0.65rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.event-location {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.event-description {
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+.event-card-footer {
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f5f5f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.event-dest-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  color: #064e3b;
+  text-decoration: none;
+}
+
+.event-dest-link:hover {
+  text-decoration: underline;
+}
+
+/* Status States */
+.events-skeleton-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.events-skeleton-card {
+  height: 18rem;
+  border-radius: 0.85rem;
+  background-color: #e7e5e4;
+  animation: eventsPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes eventsPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.events-state-box {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.events-state-box--error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #7f1d1d;
+}
+
+.events-btn {
+  margin-top: 0.85rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: #064e3b;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.events-btn--danger {
+  background-color: #b91c1c;
+}

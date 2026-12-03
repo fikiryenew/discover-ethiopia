@@ -1,0 +1,271 @@
+/* SearchPage.css — Discover Ethiopia */
+
+.search-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.search-header-box {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+}
+
+.search-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #065f46;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.search-heading {
+  margin-top: 0.75rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.search-lead {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+/* Search Form & Type Tabs */
+.search-controls-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+}
+
+.search-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 14rem;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #78716c;
+  pointer-events: none;
+}
+
+.search-main-input {
+  width: 100%;
+  padding: 0.7rem 2.25rem 0.7rem 2.4rem;
+  border-radius: 0.65rem;
+  border: 1px solid #d6d3d1;
+  background-color: #fafaf9;
+  color: #1c1917;
+  font-size: 0.925rem;
+}
+
+.search-main-input:focus {
+  outline: none;
+  border-color: #065f46;
+  background-color: #ffffff;
+}
+
+.search-clear-icon-btn {
+  position: absolute;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #78716c;
+  cursor: pointer;
+}
+
+.search-clear-icon-btn:hover {
+  color: #1c1917;
+}
+
+.search-submit-btn {
+  padding: 0.7rem 1.35rem;
+  border: none;
+  border-radius: 0.65rem;
+  background-color: #064e3b;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-submit-btn:hover {
+  background-color: #065f46;
+}
+
+.search-type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-type-pill {
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid #d6d3d1;
+  background-color: #ffffff;
+  color: #44403c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-type-pill:hover {
+  border-color: #065f46;
+  color: #064e3b;
+}
+
+.search-type-pill--active {
+  background-color: #064e3b;
+  border-color: #064e3b;
+  color: #ffffff;
+}
+
+/* Results */
+.search-results-summary {
+  font-size: 0.875rem;
+  color: #57534e;
+}
+
+.search-results-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .search-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.search-result-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.85rem;
+  border: 1px solid #e7e5e4;
+  background-color: #ffffff;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-result-card:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.search-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.search-kind-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.4rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.search-sub-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.search-result-title {
+  margin-top: 0.6rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.search-result-desc {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #57534e;
+}
+
+.search-result-footer {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f5f5f4;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search-result-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+/* States */
+.search-state-box {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.search-state-box--error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #7f1d1d;
+}
+
+.search-reset-btn {
+  margin-top: 0.85rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: #064e3b;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,190 @@
+/* HotelDetailPage.css — Discover Ethiopia */
+
+.hotel-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hotel-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #065f46;
+  text-decoration: none;
+}
+
+.hotel-back-link:hover {
+  text-decoration: underline;
+}
+
+.hotel-hero-card {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #e7e5e4;
+  background-color: #ffffff;
+}
+
+.hotel-hero-img {
+  width: 100%;
+  max-height: 24rem;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-hero-body {
+  padding: 1.75rem 1.5rem;
+}
+
+.hotel-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hotel-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hotel-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.4rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hotel-detail-title {
+  margin-top: 0.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.hotel-detail-desc {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #44403c;
+}
+
+.hotel-actions-row {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hotel-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.5rem;
+  background-color: #064e3b;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hotel-book-btn:hover {
+  background-color: #065f46;
+}
+
+.hotel-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d6d3d1;
+  background-color: #ffffff;
+  color: #1c1917;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hotel-map-btn:hover {
+  border-color: #065f46;
+  color: #064e3b;
+}
+
+.hotel-info-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .hotel-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hotel-info-card {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 1.35rem;
+}
+
+.hotel-info-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.hotel-facilities-list {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.hotel-facility-chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  background-color: #fafaf9;
+  border: 1px solid #d6d3d1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #292524;
+}
+
+.hotel-note-text {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+.hotel-detail-state {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}

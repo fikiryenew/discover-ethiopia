@@ -1,0 +1,386 @@
+/* MapPage.css — Discover Ethiopia */
+
+.map-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.map-header-box {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+}
+
+.map-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #065f46;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.map-heading {
+  margin-top: 0.75rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.map-lead {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+/* Filter Bar */
+.map-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 1rem 1.25rem;
+}
+
+.map-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.map-pill {
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid #d6d3d1;
+  background-color: #ffffff;
+  color: #44403c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-pill:hover {
+  border-color: #065f46;
+  color: #064e3b;
+}
+
+.map-pill--active {
+  background-color: #064e3b;
+  border-color: #064e3b;
+  color: #ffffff;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #57534e;
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.map-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+}
+
+.map-dot--destination {
+  background-color: #065f46;
+}
+
+.map-dot--hotel {
+  background-color: #d97706;
+}
+
+.map-dot--event {
+  background-color: #b91c1c;
+}
+
+/* Main Split Layout */
+.map-workspace {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .map-workspace {
+    grid-template-columns: 1.45fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Interactive Map Canvas */
+.map-canvas-panel {
+  background: linear-gradient(160deg, #ecfdf5 0%, #fefce8 55%, #fff7ed 100%);
+  border: 1px solid #d6d3d1;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+.map-canvas-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.map-canvas-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.map-canvas-hint {
+  font-size: 0.78rem;
+  color: #57534e;
+}
+
+.map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 22rem;
+  border-radius: 0.85rem;
+  border: 1px solid #a7f3d0;
+  background-color: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.map-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(120, 113, 108, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 113, 108, 0.12) 1px, transparent 1px);
+  background-size: 20% 20%;
+  pointer-events: none;
+}
+
+.map-region-water-badge {
+  position: absolute;
+  left: 33%;
+  top: 38%;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background-color: rgba(219, 234, 254, 0.85);
+  color: #1e40af;
+  font-size: 0.68rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.map-pin-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.map-pin-btn:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  z-index: 10;
+}
+
+.map-pin-btn--destination {
+  background-color: #065f46;
+}
+
+.map-pin-btn--hotel {
+  background-color: #d97706;
+}
+
+.map-pin-btn--event {
+  background-color: #b91c1c;
+}
+
+.map-pin-btn--selected {
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow: 0 0 0 3px #064e3b, 0 8px 16px rgba(0, 0, 0, 0.22);
+  z-index: 20;
+}
+
+/* Selected Spot Card Below Map */
+.map-selected-card {
+  margin-top: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 0.85rem;
+  padding: 1.15rem;
+}
+
+.map-selected-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.map-selected-kind {
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.4rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.map-coords {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #57534e;
+}
+
+.map-selected-title {
+  margin-top: 0.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.map-selected-region {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.map-selected-desc {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #57534e;
+}
+
+.map-selected-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.map-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background-color: #064e3b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.map-open-link:hover {
+  background-color: #065f46;
+}
+
+/* Directory List Panel */
+.map-directory-panel {
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.map-directory-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.map-directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.map-list-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e7e5e4;
+  background-color: #fafaf9;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.map-list-item:hover {
+  border-color: #065f46;
+  background-color: #ffffff;
+}
+
+.map-list-item--active {
+  border-color: #064e3b;
+  background-color: #ecfdf5;
+}
+
+.map-list-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #57534e;
+}
+
+.map-list-item-name {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  font-size: 0.925rem;
+  color: #1c1917;
+}
+
+.map-list-item-sub {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: #57534e;
+}
